@@ -1,46 +1,104 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <title>Personal card</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ульяна Суханова — разработчик</title>
+  <meta name="description" content="Студентка направления «Информационные системы и программирование». Веб-разработка, React, изучаю мобильную разработку на React Native.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <div class="card">
-    <header>
-       <div class="photo">
-         <img class="bio" src="phone.jpg" alt="шапка">
-         <img class="avatar" src="profile.jpg" alt="аватар">
-       </div> 
-       <div class="text">
-         <h2 class="my-name">Ульяна Суханова</h2>
-         <span class="my-biography">Фронтенд-разрабочтик · Санкт-Петербург</span>
-         <hr>
-         <p class="my-description"> Начинающий Frontend-разработчик. Создаю адаптивную кросс-браузерную верстку и пишу понятный код на JavaScript и React. Умею работать с API, Git и инструментами сборки.</p>
-       <div class="links">
-         <a href="#" class="my-link">
-           <span>Портфолио</span>
-           <span class="link-info"> suhanova.it ➲</spanclass></span>
-         </a>
-         <a href="https://github.com/Ameverise/OpenTask" class="my-link">
-           <span>Последний проект</span>
-           <span class="last-project">OpenTask ➲ </span>
-         </a>
-         <a href="#" class="my-link">
-           <span>Резюме</span>
-           <span class="resume">PDF ➲</span>
-        </a>
-       </div>
-       <hr>
-       <div class="contacts">
-         <a href="mailto:suhanovaulana260@gmail.com"><i class="fa-solid fa-at"></i></a>
-         <a href="https://t.me/ve1lx"><i class="fa-brands fa-telegram"></i></a>
-         <a href="https://github.com/velix666"><i class="fa-brands fa-github"></i></a>
-       </div>
-       </div>
-    </header>
-  </div>
+  <main class="card">
+    <div class="photo">
+      <img class="cover" src="images/phone.jpg" alt="Горный хребет">
+      <img class="avatar" src="images/profile.jpg" alt="Фото Ульяны">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Сменить тему"><i class="fa-solid fa-circle-half-stroke"></i></button>
+    </div>
+
+    <section class="intro">
+      <h1 class="name">Ульяна Суханова</h1>
+      <p class="role">Разработчик <span id="roleWord">Frontend</span></p>
+      <p class="meta">Санкт-Петербург. Студентка, информационные системы и программирование.</p>
+      <p class="about">Верстаю адаптивные интерфейсы и пишу на JavaScript и React. Сейчас осваиваю мобильную разработку на React Native и бэкенд на Python и Django. Ищу стажировку или junior-позицию.</p>
+    </section>
+
+    <section>
+      <h2>Проекты</h2>
+      <div class="filters" role="group" aria-label="Фильтр проектов">
+        <button class="chip active" data-filter="all" type="button">Все</button>
+        <button class="chip" data-filter="css" type="button">HTML и CSS</button>
+        <button class="chip" data-filter="react" type="button">React</button>
+      </div>
+
+      <article class="project" data-stack="react">
+        <div class="project-head">
+          <h3>OpenTask</h3>
+          <span class="badge">командный</span>
+        </div>
+        <p>Приложение для управления задачами: подзадачи, фильтры, поиск, сортировка, тёмная тема, экспорт в JSON. Данные хранятся в localStorage, сборка и деплой автоматизированы через GitHub Actions.</p>
+        <ul class="tags small"><li>React</li><li>Vite</li><li>GitHub Actions</li></ul>
+        <div class="project-links">
+          <a href="https://ameverise.github.io/OpenTask/" target="_blank" rel="noopener">Демо</a>
+          <a href="https://github.com/Ameverise/OpenTask" target="_blank" rel="noopener">Код</a>
+        </div>
+      </article>
+
+      <article class="project" data-stack="css">
+        <div class="project-head">
+          <h3>Aroma Coffee</h3>
+          <span class="badge">учебный</span>
+        </div>
+        <p>Лендинг для кофейни. Адаптивная сетка с 5 брейкпоинтами, мобильное меню без единой строки JavaScript, семантическая разметка.</p>
+        <ul class="tags small"><li>HTML5</li><li>CSS3</li></ul>
+        <div class="project-links">
+          <a href="https://velix666.github.io/module-1-landing/" target="_blank" rel="noopener">Демо</a>
+          <a href="https://github.com/velix666/module-1-landing" target="_blank" rel="noopener">Код</a>
+        </div>
+      </article>
+
+      <article class="project" data-stack="css">
+        <div class="project-head">
+          <h3>Личная карточка</h3>
+          <span class="badge">учебный</span>
+        </div>
+        <p>Эта страница. Тёмная и светлая темы, фильтр проектов и копирование почты написаны на JavaScript без библиотек.</p>
+        <ul class="tags small"><li>HTML5</li><li>CSS3</li><li>JavaScript</li></ul>
+        <div class="project-links">
+          <a href="https://github.com/velix666/personal-business-card" target="_blank" rel="noopener">Код</a>
+        </div>
+      </article>
+    </section>
+
+    <section>
+      <h2>Что я умею</h2>
+      <div class="skills">
+        <p class="skill-label">Использую в проектах</p>
+        <ul class="tags">
+          <li>HTML5</li><li>CSS3</li><li>Flexbox / Grid</li><li>JavaScript</li><li>React</li><li>Vite</li><li>Git</li><li>GitHub Pages</li>
+        </ul>
+        <p class="skill-label">Изучаю сейчас</p>
+        <ul class="tags learning">
+          <li>React Native</li><li>Python</li><li>Node.js</li><li>Django</li><li>Базы данных</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="contacts-block">
+      <h2>Связаться</h2>
+      <div class="contacts">
+        <button class="contact" id="copyMail" type="button" data-mail="suhanovaulana260@gmail.com"><i class="fa-solid fa-at"></i><span>Скопировать почту</span></button>
+        <a class="contact" href="https://t.me/ve1lx" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i><span>Telegram</span></a>
+        <a class="contact" href="Suhanova_Ulyana_resume.pdf" download><i class="fa-solid fa-file-pdf"></i><span>Резюме (PDF)</span></a>
+        <a class="contact" href="https://github.com/velix666" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i><span>GitHub</span></a>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/script.js"></script>
 </body>
 </html>

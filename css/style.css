@@ -1,0 +1,193 @@
+:root {
+  --bg: #111010;
+  --surface: #1c1b1a;
+  --raised: #2a2826;
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #f0ece6;
+  --muted: #9b958d;
+  --accent: #8fb3c4;
+  --accent-ink: #111010;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f3f1ed;
+  --surface: #ffffff;
+  --raised: #e8e4de;
+  --line: rgba(0, 0, 0, 0.1);
+  --text: #1b1a18;
+  --muted: #5f5a53;
+  --accent: #2f6a84;
+  --accent-ink: #ffffff;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  padding: 32px 16px 64px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "DM Sans", system-ui, sans-serif;
+  line-height: 1.6;
+  display: flex;
+  justify-content: center;
+}
+
+.card { width: 100%; max-width: 640px; }
+
+h1, h2, h3 { margin: 0; }
+
+h1.name {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(2rem, 6vw, 2.6rem);
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin: 40px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* шапка */
+.photo { position: relative; margin-bottom: 56px; }
+
+.cover {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+.avatar {
+  position: absolute;
+  left: 20px;
+  bottom: -48px;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--bg);
+}
+
+.theme-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(17, 16, 16, 0.65);
+  color: #f0ece6;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
+/* вступление */
+.role { margin: 6px 0 0; font-size: 1.1rem; }
+#roleWord { color: var(--accent); font-weight: 700; transition: opacity 0.3s; }
+#roleWord.fade { opacity: 0; }
+.meta { margin: 4px 0 14px; color: var(--muted); }
+.about { margin: 0; max-width: 60ch; }
+
+/* навыки и теги */
+.skill-label { margin: 14px 0 8px; color: var(--muted); font-size: 0.9rem; }
+
+.tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+
+.tags li {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.tags.learning li { border-style: dashed; border-color: var(--accent); }
+.tags.small li { font-size: 0.8rem; padding: 2px 10px; }
+
+/* фильтры */
+.filters { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+
+.chip {
+  font: inherit;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.chip.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+/* проекты */
+.project {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 12px;
+}
+
+.project[hidden] { display: none; }
+.project-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.project h3 { font-size: 1.05rem; }
+.project p { margin: 8px 0 12px; color: var(--muted); }
+.badge { font-size: 0.8rem; color: var(--muted); }
+.project-links { display: flex; gap: 16px; margin-top: 14px; }
+.project-links a { color: var(--accent); font-weight: 500; }
+
+/* план обучения */
+.roadmap { margin: 0; padding-left: 22px; }
+.roadmap li { margin-bottom: 8px; }
+
+/* контакты */
+.contacts { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.contact {
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.contact:hover { transform: translateY(-3px); background: var(--raised); }
+
+/* уведомление */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 20px);
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}

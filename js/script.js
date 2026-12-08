@@ -45,7 +45,6 @@ chips.forEach((chip) => {
   });
 });
 
-// Меняющееся слово в роли
 const words = ["Frontend", "React", "React Native (учусь)", "Python (учусь)"];
 const roleEl = document.getElementById("roleWord");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -60,3 +59,32 @@ if (!reduceMotion) {
     }, 300);
   }, 2800);
 }
+
+(async () => {
+  try {
+    const res = await fetch("https://api.github.com/users/velix666/repos?sort=updated&per_page=8");
+    if (!res.ok) return;
+    const list = (await res.json()).filter((r) => !r.fork).slice(0, 5);
+    if (!list.length) return;
+    const ul = document.getElementById("repos");
+    list.forEach((r) => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.className = "repo";
+      a.href = r.html_url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      const name = document.createElement("span");
+      name.className = "repo-name";
+      name.textContent = r.name;
+      const meta = document.createElement("span");
+      meta.className = "repo-meta";
+      const date = new Date(r.pushed_at).toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+      meta.textContent = (r.language ? r.language + ", " : "") + "обновлён " + date;
+      a.append(name, meta);
+      li.append(a);
+      ul.append(li);
+    });
+    document.getElementById("reposBlock").hidden = false;
+  } catch (e) {}
+})();

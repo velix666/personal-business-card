@@ -191,3 +191,17 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* технологии с иконками */
+.techs { list-style: none; margin: 0 0 10px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 10px; }
+.tech { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 0.82rem; text-align: center; }
+.tile { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; background: #f3f1ed; border: 1px solid var(--line); }
+.techs.learning .tile { border: 2px dashed var(--accent); }
+.techs.learning { margin-top: 0; }
+
+/* свежие репозитории */
+.repos { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.repo { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); color: var(--text); text-decoration: none; transition: background 0.2s; }
+.repo:hover { background: var(--raised); }
+.repo-name { font-weight: 500; }
+.repo-meta { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }

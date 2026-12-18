@@ -1,4 +1,3 @@
-// Тема: запоминаем выбор, по умолчанию берём системную
 const root = document.documentElement;
 let saved = null;
 try { saved = localStorage.getItem("theme"); } catch (e) {}
@@ -11,7 +10,6 @@ document.getElementById("themeBtn").addEventListener("click", () => {
   try { localStorage.setItem("theme", next); } catch (e) {}
 });
 
-// Уведомление
 const toast = document.getElementById("toast");
 let toastTimer;
 function showToast(text) {
@@ -21,7 +19,6 @@ function showToast(text) {
   toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
 }
 
-// Копирование почты
 document.getElementById("copyMail").addEventListener("click", async (e) => {
   const mail = e.currentTarget.dataset.mail;
   try {
@@ -32,7 +29,6 @@ document.getElementById("copyMail").addEventListener("click", async (e) => {
   }
 });
 
-// Фильтр проектов
 const chips = document.querySelectorAll(".chip");
 const projects = document.querySelectorAll(".project");
 chips.forEach((chip) => {
@@ -45,7 +41,7 @@ chips.forEach((chip) => {
   });
 });
 
-const words = ["Frontend", "React", "React Native (учусь)", "Python (учусь)"];
+const words = ["Frontend", "React", "JavaScript", "Node.js (учусь)", "Python (учусь)"];
 const roleEl = document.getElementById("roleWord");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (!reduceMotion) {
